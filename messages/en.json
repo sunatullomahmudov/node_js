@@ -1,0 +1,14 @@
+{
+  "Navbar": {
+    "home": "Home",
+    "products": "Products",
+    "about": "About"
+  },
+  "Home": {
+    "collection": "NEW COLLECTION",
+    "title": "Technology without limits.",
+    "description": "Discover the next generation of technology.",
+    "products": "Explore products",
+    "popular": "Popular products"
+  }
+}

@@ -1,8 +1,11 @@
-import createMiddleware from "next-intl/middleware";
-import { routing } from "./i18n/routing";
+import { NextRequest, NextResponse } from "next/server";
 
-export default createMiddleware(routing);
+export function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname === "/") {
+    return NextResponse.redirect(
+      new URL("/en", request.url)
+    );
+  }
 
-export const config = {
-  matcher: "/((?!api|trpc|_next|_vercel|.*\\..*).*)",
-};
+  return NextResponse.next();
+}

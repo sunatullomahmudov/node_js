@@ -1,16 +1,12 @@
-import { getUsers } from "@/api/api";
+import { getTodos } from "../../api/api";
+import TodoList from "../../components/TodoList";
 
 export default async function Home() {
-   const users = await getUsers()
+  const todos = await getTodos();
 
-   return (
-      <div>
-         {users.map((user: any) => {
-            <div key={user.id}>
-               <h1>{user.name}</h1>
-               <p>{user.email}</p>
-            </div>
-         })}
-      </div>
-   )
+  return (
+    <main className="min-h-screen bg-gray-50 p-5 text-gray-900 md:p-10">
+      <TodoList todos={todos} />
+    </main>
+  );
 }
